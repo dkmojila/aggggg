@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap');
+@import url('https://fonts.cdnfonts.com/css/arnoz-pro');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+:root {
+  --primary-dark-green: #0E3326;
+  --cream-gold: #EEE9A7;
+  --accent-green-1: #898954;
+  --accent-green-2: #868F69;
+  --accent-green-3: #5B6B4F;
+  --accent-green-4: #B8B986;
+  --background-black: #1D1D1B;
+  --white: #FFFFFF;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Arnoz Pro', 'Arial', sans-serif;
+  background: var(--background-black);
+  color: var(--white);
+  line-height: 1.6;
+}
+
+.font-serif {
+  font-family: 'Cinzel Decorative', serif;
+}
+
+.text-gold {
+  color: var(--cream-gold);
+}
+
+.bg-gold {
+  background-color: var(--cream-gold);
+}
+
+.border-gold {
+  border-color: var(--cream-gold);
+}
+
+.shadow-gold {
+  --tw-shadow-color: #EEE9A7;
+  --tw-shadow: var(--tw-shadow-colored);
+}
+
+.text-primary-green {
+  color: var(--primary-dark-green);
+}
+
+.bg-primary-green {
+  background-color: var(--primary-dark-green);
+}
+
+.text-accent-green {
+  color: var(--accent-green-4);
+}
+
+.bg-accent-green {
+  background-color: var(--accent-green-4);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cream-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-green-1);
+}
+
+/* Animations */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(238, 233, 167, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(238, 233, 167, 0.6);
+  }
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Hover effects */
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(238, 233, 167, 0.5);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Link hover effects */
+a {
+  position: relative;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Gold underline animation */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 50%;
+  background-color: var(--cream-gold);
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Button hover effects */
+.btn-gold {
+  background: linear-gradient(45deg, var(--cream-gold), var(--accent-green-1));
+  color: var(--primary-dark-green);
+  border: none;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-gold:hover::before {
+  left: 100%;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(238, 233, 167, 0.4);
+}
+
+/* Form styling */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--cream-gold);
+  box-shadow: 0 0 0 3px rgba(238, 233, 167, 0.1);
+}
+
+/* Card hover effects */
+.service-card {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(184, 185, 134, 0.2);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--cream-gold);
+  box-shadow: 0 15px 35px rgba(238, 233, 167, 0.2);
+}
+
+/* Loading animations */
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(to right, transparent 0%, rgba(238, 233, 167, 0.1) 50%, transparent 100%);
+  background-size: 468px 100%;
+}
+
+/* Responsive text scaling */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .hero-title {
+    font-size: 6rem;
+  }
+}
